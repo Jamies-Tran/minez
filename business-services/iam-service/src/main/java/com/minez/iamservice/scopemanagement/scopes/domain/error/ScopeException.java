@@ -14,6 +14,7 @@ public class ScopeException {
         return switch (exceptionType) {
             case DUPLICATED -> new ApplicationException(ExceptionCode.SCOPE_DUPLICATE, ExceptionCode.SCOPE_DUPLICATE.getMessage(), HttpStatus.BAD_REQUEST);
             case NOT_FOUND -> new ApplicationException(ExceptionCode.SCOPE_NOT_FOUND, ExceptionCode.SCOPE_NOT_FOUND.getMessage(), HttpStatus.NOT_FOUND);
+            case IN_USE -> new ApplicationException(ExceptionCode.SCOPE_IN_USE, ExceptionCode.SCOPE_IN_USE.getMessage(), HttpStatus.CONFLICT);
         };
     }
 
@@ -22,7 +23,8 @@ public class ScopeException {
     @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
     enum ExceptionCode implements ApplicationErrorCode {
         SCOPE_NOT_FOUND("SC_001", "Scope not found"),
-        SCOPE_DUPLICATE("SC_002", "Scope already exists"),;
+        SCOPE_DUPLICATE("SC_002", "Scope already exists"),
+        SCOPE_IN_USE("SC_003", "Scope already in use"),;
 
         String code;
         String message;
@@ -30,6 +32,7 @@ public class ScopeException {
 
     public enum ExceptionType {
         DUPLICATED,
-        NOT_FOUND
+        NOT_FOUND,
+        IN_USE
     }
 }

@@ -27,6 +27,10 @@ public class ResourceRepository {
         return repository.existsByResourceUuid(resourceUuid);
     }
 
+    public Boolean existsResourceUuidAndIsEnabledTrue(UUID resourceUuid) {
+        return repository.existsByResourceUuidAndIsEnabledTrue(resourceUuid);
+    }
+
     public Resource save(Resource resource) {
         ResourceJpaEntity entity = new ResourceJpaEntity();
         entity.applyDomain(resource);
@@ -96,5 +100,9 @@ public class ResourceRepository {
                 .stream()
                 .map(ResourceJpaEntity::convertDomain)
                 .toList();
+    }
+
+    public Boolean existsChild(UUID resourceUuid) {
+        return repository.existsByParentUuid(resourceUuid);
     }
 }

@@ -16,6 +16,8 @@ interface ResourceJpaRepository extends JpaRepository<ResourceJpaEntity, Long> {
 
     Boolean existsByResourceUuid(UUID resourceUuid);
 
+    Boolean existsByResourceUuidAndIsEnabledTrue(UUID resourceUuid);
+
     Optional<ResourceJpaEntity> findByResourceUuid(UUID resourceUuid);
 
     Optional<ResourceJpaEntity> findByResourceCode(String resourceCode);
@@ -69,4 +71,11 @@ interface ResourceJpaRepository extends JpaRepository<ResourceJpaEntity, Long> {
         AND r.parentUuid IS NULL
         """)
     Page<ResourceJpaEntity> findTopTree(ResourceSearch search, Pageable pageable);
+
+    @Query("""
+        SELECT COUNT(r) > 0
+        FROM Resource r
+        WHERE r.parentUuid = :resourceParentUuid
+        """)
+    Boolean existsByParentUuid(UUID resourceParentUuid);
 }
