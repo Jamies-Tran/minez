@@ -11,5 +11,5 @@ CREATE TABLE scopes (
     updated_at DATETIME DEFAULT NULL
 );
 
-CREATE INDEX idx_scope_uuid ON scopes(scope_uuid);
-CREATE INDEX idx_scope_code ON scopes(scope_code);
+CREATE INDEX idx_s_scope_uuid ON scopes(scope_uuid);
+CREATE INDEX idx_s_scope_code ON scopes(scope_code);

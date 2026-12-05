@@ -15,7 +15,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ReResourceInUseUseCase extends Query<ReResourceUuid, ReExistResource> {
+public class ReResourceExistWithScopeCase extends Query<ReResourceUuid, ReExistResource> {
     ReResourceScopeRepository resourceScopes;
 
     @Override

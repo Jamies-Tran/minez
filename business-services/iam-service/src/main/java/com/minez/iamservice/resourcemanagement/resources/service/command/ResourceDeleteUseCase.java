@@ -4,11 +4,10 @@ import com.minez.corestarter.template.Command;
 import com.minez.corestarter.template.Result;
 import com.minez.iamservice.resourcemanagement.references.resourcescopes.domain.ReExistResource;
 import com.minez.iamservice.resourcemanagement.references.resourcescopes.domain.argument.ReResourceUuid;
-import com.minez.iamservice.resourcemanagement.references.resourcescopes.service.query.ReResourceInUseUseCase;
+import com.minez.iamservice.resourcemanagement.references.resourcescopes.service.query.ReResourceExistWithScopeCase;
 import com.minez.iamservice.resourcemanagement.resources.domain.argument.ResourceUuid;
 import com.minez.iamservice.resourcemanagement.resources.domain.error.ResourceException;
 import com.minez.iamservice.resourcemanagement.resources.repository.ResourceRepository;
-import com.minez.iamservice.scopemanagement.scopes.domain.error.ScopeException;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +20,7 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ResourceDeleteUseCase extends Command<ResourceUuid, Void> {
     ResourceRepository resources;
-    ReResourceInUseUseCase resourceInUseUseCase;
+    ReResourceExistWithScopeCase resourceInUseUseCase;
 
     @Override
     public Result<Void> handle(ResourceUuid command) {

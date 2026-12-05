@@ -31,24 +31,21 @@ public class ScopeUpdateUseCase extends Command<ScopeUpdate, Scope> {
     }
 
     private void validateCommand(ScopeUpdate command) {
+        UUID scopeUuid = command.scopeUuid();
         String scopeCode = command.scopeCode();
-        Optional<Scope> exist = getScope(scopeCode);
-        if (exist.isPresent()) {
-            String newScopeCode = command.scopeCode();
-            String existScopeCode = exist.get().scopeCode();
-            validateScopeCode(existScopeCode, newScopeCode);
-        }
+        validateScopeCode(scopeUuid, scopeCode);
     }
 
-    private Optional<Scope> getScope(String scopeCode) {
-        return scopes.findByScopeCode(scopeCode);
-    }
-
-    private void validateScopeCode(String existScopeCode, String newScopeCode) {
-        if(!Objects.equals(existScopeCode, newScopeCode)) {
-            Boolean dup = scopes.existsScopeCode(newScopeCode);
-            if(dup) {
-                throw ScopeException.exception(ScopeException.ExceptionType.DUPLICATED);
+    private void validateScopeCode(UUID scopeUuid, String newCode) {
+        Optional<Scope> find = scopes.findByScopeUuid(scopeUuid);
+        if(find.isPresent()) {
+            Scope scope = find.get();
+            String oldCode = scope.scopeCode();
+            if(!Objects.equals(oldCode, newCode)) {
+                Boolean dup = scopes.existsScopeCode(newCode);
+                if(dup) {
+                    throw ScopeException.exception(ScopeException.ExceptionType.DUPLICATED);
+                }
             }
         }
     }

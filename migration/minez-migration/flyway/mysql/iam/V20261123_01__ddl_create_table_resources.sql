@@ -12,9 +12,9 @@ CREATE TABLE resources (
     created_at DATETIME DEFAULT NULL,
     updated_by VARCHAR(526) DEFAULT NULL,
     updated_at DATETIME DEFAULT NULL,
-    CONSTRAINT fk_resource_parent FOREIGN KEY (parent_uuid) REFERENCES resources(resource_uuid)
+    CONSTRAINT fk_r_resource_parent FOREIGN KEY (parent_uuid) REFERENCES resources(resource_uuid)
 );
 
-CREATE INDEX idx_parent_uuid ON resources(parent_uuid);
-CREATE INDEX idx_resource_uuid ON resources(resource_uuid);
-CREATE INDEX idx_resource_code ON resources(resource_code);
+CREATE INDEX idx_r_parent_uuid ON resources(parent_uuid);
+CREATE INDEX idx_r_resource_uuid ON resources(resource_uuid);
+CREATE INDEX idx_r_resource_code ON resources(resource_code);

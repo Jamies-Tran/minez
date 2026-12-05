@@ -34,23 +34,14 @@ public class ResourceUpdateUseCase extends Command<ResourceUpdate, Resource> {
     private void validateCommand(ResourceUpdate command) {
         String resourceType = command.resourceType();
         validateResourceType(resourceType);
+        UUID resourceUuid = command.resourceUuid();
         String resourceCode = command.resourceCode();
-        Optional<Resource> exist = getResource(resourceCode);
-        if(exist.isPresent()) {
-            String existResourceCode = exist.get().resourceCode();
-            String newResourceCode = command.resourceCode();
-            validateExistResourceCode(existResourceCode, newResourceCode);
-        }
-
+        validateExistResourceCode(resourceUuid, resourceCode);
     }
 
     private Resource update(UUID resourceUuid, Resource newResource) {
         return resources.update(resourceUuid, newResource)
                 .orElseThrow(() -> ResourceException.exception(ResourceException.ExceptionType.NOT_FOUND));
-    }
-
-    private Optional<Resource> getResource(String resourceCode) {
-        return  resources.findByResourceCode(resourceCode);
     }
 
     private void validateResourceType(String resourceType) {
@@ -61,11 +52,16 @@ public class ResourceUpdateUseCase extends Command<ResourceUpdate, Resource> {
         }
     }
 
-    private void validateExistResourceCode(String existCode, String newCode) {
-        if(!Objects.equals(existCode, newCode)){
-            Boolean dup = resources.existsResourceCode(newCode);
-            if(dup){
-                throw ResourceException.exception(ResourceException.ExceptionType.DUPLICATED);
+    private void validateExistResourceCode(UUID resourceUuid, String newCode) {
+        Optional<Resource> find = resources.findByResourceUuid(resourceUuid);
+        if(find.isPresent()) {
+            Resource resource = find.get();
+            String oldCode = resource.resourceCode();
+            if(!Objects.equals(oldCode, newCode)) {
+                Boolean dup = resources.existsResourceCode(newCode);
+                if(dup) {
+                    throw ResourceException.exception(ResourceException.ExceptionType.DUPLICATED);
+                }
             }
         }
     }
