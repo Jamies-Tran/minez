@@ -1,0 +1,28 @@
+package com.minez.iamservice.rolemanagement.roles.domain;
+
+import com.minez.iamservice.rolemanagement.roles.domain.argument.RoleCreate;
+import lombok.Builder;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Builder
+public record Role(
+        Long roleId,
+        UUID roleUuid,
+        String roleCode,
+        String roleName,
+        Boolean isEnabled,
+        String createdBy,
+        LocalDateTime createdAt,
+        String updatedBy,
+        LocalDateTime updatedAt
+) {
+    public static Role applyCommand(RoleCreate command) {
+        return Role.builder()
+                .roleCode(command.roleCode())
+                .roleName(command.roleName())
+                .isEnabled(command.isEnabled())
+                .build();
+    }
+}
