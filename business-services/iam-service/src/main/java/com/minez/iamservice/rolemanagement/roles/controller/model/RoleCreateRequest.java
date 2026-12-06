@@ -1,4 +1,4 @@
-package com.minez.iamservice.rolemanagement.roles.controller.domain;
+package com.minez.iamservice.rolemanagement.roles.controller.model;
 
 import jakarta.validation.constraints.NotBlank;
 

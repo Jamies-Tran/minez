@@ -1,6 +1,6 @@
 package com.minez.iamservice.rolemanagement.roles.domain.argument;
 
-import com.minez.iamservice.rolemanagement.roles.controller.domain.RoleCreateRequest;
+import com.minez.iamservice.rolemanagement.roles.controller.model.RoleCreateRequest;
 import lombok.Builder;
 import lombok.NonNull;
 

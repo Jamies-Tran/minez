@@ -1,4 +1,4 @@
-package com.minez.iamservice.rolemanagement.roles.controller.domain;
+package com.minez.iamservice.rolemanagement.roles.controller.model;
 
 import com.minez.iamservice.rolemanagement.roles.domain.Role;
 import lombok.Builder;

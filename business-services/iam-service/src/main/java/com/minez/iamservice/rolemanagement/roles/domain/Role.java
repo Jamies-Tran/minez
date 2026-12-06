@@ -1,6 +1,7 @@
 package com.minez.iamservice.rolemanagement.roles.domain;
 
 import com.minez.iamservice.rolemanagement.roles.domain.argument.RoleCreate;
+import com.minez.iamservice.rolemanagement.roles.domain.argument.RoleUpdate;
 import lombok.Builder;
 
 import java.time.LocalDateTime;
@@ -23,6 +24,13 @@ public record Role(
                 .roleCode(command.roleCode())
                 .roleName(command.roleName())
                 .isEnabled(command.isEnabled())
+                .build();
+    }
+
+    public static Role applyCommand(RoleUpdate command) {
+        return Role.builder()
+                .roleCode(command.roleCode())
+                .roleName(command.roleName())
                 .build();
     }
 }

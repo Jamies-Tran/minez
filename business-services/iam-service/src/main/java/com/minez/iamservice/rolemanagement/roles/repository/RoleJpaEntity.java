@@ -65,4 +65,12 @@ class RoleJpaEntity extends BaseAuditorEntity {
                 .updatedAt(this.getUpdatedAt())
                 .build();
     }
+
+    public void enable() {
+        this.setIsEnabled(true);
+    }
+
+    public void disable() {
+        this.setIsEnabled(false);
+    }
 }
