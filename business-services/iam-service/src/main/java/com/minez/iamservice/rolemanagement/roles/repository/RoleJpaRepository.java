@@ -15,6 +15,8 @@ interface RoleJpaRepository extends JpaRepository<RoleJpaEntity, Long> {
 
     Boolean existsByRoleUuid(UUID roleUuid);
 
+    Boolean existsByRoleUuidAndIsEnabledTrue(UUID roleUuid);
+
     Optional<RoleJpaEntity> findByRoleUuid(UUID roleUuid);
 
     @Modifying

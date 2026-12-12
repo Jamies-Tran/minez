@@ -26,6 +26,10 @@ public class RoleRepository {
         return repository.existsByRoleUuid(roleUuid);
     }
 
+    public Boolean existsByRoleUuidAndIsEnabledTrue(UUID roleUuid) {
+        return repository.existsByRoleUuidAndIsEnabledTrue(roleUuid);
+    }
+
     public Role save(Role role) {
         RoleJpaEntity entity = new RoleJpaEntity();
         entity.applyDomain(role);

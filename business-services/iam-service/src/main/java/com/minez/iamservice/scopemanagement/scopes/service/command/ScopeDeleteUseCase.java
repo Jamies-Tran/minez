@@ -6,6 +6,7 @@ import com.minez.iamservice.scopemanagement.references.permissions.service.query
 import com.minez.iamservice.scopemanagement.references.resourcescopes.domain.ScExistScope;
 import com.minez.iamservice.scopemanagement.references.resourcescopes.domain.argument.ScScopeUuid;
 import com.minez.iamservice.scopemanagement.references.resourcescopes.service.query.ScScopeExistWithResourceUseCase;
+import com.minez.iamservice.scopemanagement.references.rolescopes.service.query.ScScopeExistWithRoleUseCase;
 import com.minez.iamservice.scopemanagement.scopes.domain.argument.ScopeUuid;
 import com.minez.iamservice.scopemanagement.scopes.domain.error.ScopeException;
 import com.minez.iamservice.scopemanagement.scopes.repository.ScopeRepository;
@@ -23,6 +24,7 @@ public class ScopeDeleteUseCase extends Command<ScopeUuid, Void> {
     ScopeRepository scopes;
     ScScopeExistWithResourceUseCase scopeExistWithResourceUseCase;
     ScScopeExistWithPermissionUseCase scopeExistWithPermissionUseCase;
+    ScScopeExistWithRoleUseCase scopeExistWithRoleUseCase;
 
     @Override
     public Result<Void> handle(ScopeUuid command) {
@@ -48,6 +50,7 @@ public class ScopeDeleteUseCase extends Command<ScopeUuid, Void> {
         ScScopeUuid query = new ScScopeUuid(scopeUuid);
         Result<ScExistScope> checkResource = scopeExistWithResourceUseCase.handle(query);
         Result<ScExistScope> checkPermission = scopeExistWithPermissionUseCase.handle(query);
-        return checkResource.data().exist() || checkPermission.data().exist();
+        Result<ScExistScope> checkRole = scopeExistWithRoleUseCase.handle(query);
+        return checkResource.data().exist() || checkPermission.data().exist() || checkRole.data().exist();
     }
 }
