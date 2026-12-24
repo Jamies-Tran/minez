@@ -17,7 +17,7 @@ public record Result<T>(
         return new Result<Page<T>>(data);
     }
 
-    public static <T> Result<List<T>> page(List<T> data) {
+    public static <T> Result<List<T>> list(List<T> data) {
         return new Result<List<T>>(data);
     }
 }
