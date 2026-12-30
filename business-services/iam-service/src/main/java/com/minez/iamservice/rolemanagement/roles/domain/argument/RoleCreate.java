@@ -4,8 +4,12 @@ import com.minez.iamservice.rolemanagement.roles.controller.model.RoleCreateRequ
 import lombok.Builder;
 import lombok.NonNull;
 
+import java.util.UUID;
+
 @Builder
 public record RoleCreate(
+        @NonNull
+        UUID applicationUuid,
         @NonNull
         String roleCode,
         @NonNull
@@ -14,6 +18,7 @@ public record RoleCreate(
 ) {
     public static RoleCreate applyRequest(RoleCreateRequest request) {
         return RoleCreate.builder()
+                .applicationUuid(request.applicationUuid())
                 .roleCode(request.roleCode())
                 .roleName(request.roleName())
                 .isEnabled(request.isEnabled())

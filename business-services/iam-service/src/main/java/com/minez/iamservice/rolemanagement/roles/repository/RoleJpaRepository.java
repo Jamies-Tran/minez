@@ -11,7 +11,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 interface RoleJpaRepository extends JpaRepository<RoleJpaEntity, Long> {
-    Boolean existsByRoleCode(String roleCode);
+    Boolean existsByRoleCodeAndApplicationUuid(String roleCode, UUID applicationUuid);
+
+    Boolean existsByRoleCodeAndApplicationUuidAndRoleUuidNot(String roleCode, UUID applicationUuid, UUID roleUuid);
 
     Boolean existsByRoleUuid(UUID roleUuid);
 
@@ -33,6 +35,8 @@ interface RoleJpaRepository extends JpaRepository<RoleJpaEntity, Long> {
                 OR r.createdAt BETWEEN :#{#search.createdAtRangeBegin()} AND :#{#search.createdAtRangeEnd()})
         AND (:#{#search.isEnabledEmpty()} = TRUE
                 OR r.isEnabled = :#{#search.isEnabled()})
+        AND (:#{#search.applicationUuidsEmpty()} = TRUE
+                OR r.applicationUuid IN :#{#search.applicationUuids()})
         """)
     Page<RoleJpaEntity> findAll(RoleSearch search, Pageable pageable);
 }

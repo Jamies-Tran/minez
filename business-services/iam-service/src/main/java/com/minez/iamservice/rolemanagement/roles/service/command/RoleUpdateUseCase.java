@@ -32,21 +32,11 @@ public class RoleUpdateUseCase extends Command<RoleUpdate, Role> {
 
     private void validateCommand(RoleUpdate command) {
         UUID roleUUid = command.roleUuid();
+        UUID applicationUuid = command.applicationUuid();
         String newCode = command.roleCode();
-        validateRoleCode(roleUUid, newCode);
-    }
-
-    private void validateRoleCode(UUID roleUuid, String newCode) {
-        Optional<Role> find = roles.findByRoleUuid(roleUuid);
-        if (find.isPresent()) {
-            Role existRole = find.get();
-            String existCode = existRole.roleCode();
-            if(!Objects.equals(existCode, newCode)) {
-                Boolean dup = roles.existsByRoleCode(newCode);
-                if(dup) {
-                    throw RoleException.exception(RoleException.ExceptionType.DUPLICATED);
-                }
-            }
+        Boolean dup = roles.existsByRoleCodeAndApplicationUuidAndRoleUuidNot(newCode, applicationUuid, roleUUid);
+        if (dup) {
+            throw RoleException.exception(RoleException.ExceptionType.DUPLICATED);
         }
     }
 

@@ -18,8 +18,12 @@ import java.util.UUID;
 public class RoleRepository {
     RoleJpaRepository repository;
 
-    public Boolean existsByRoleCode(String roleCode) {
-        return repository.existsByRoleCode(roleCode);
+    public Boolean existsByRoleCodeAndApplicationUuid(String roleCode, UUID applicationUuid) {
+        return repository.existsByRoleCodeAndApplicationUuid(roleCode,  applicationUuid);
+    }
+
+    public Boolean existsByRoleCodeAndApplicationUuidAndRoleUuidNot(String roleCode, UUID applicationUuid,  UUID roleUuid) {
+        return repository.existsByRoleCodeAndApplicationUuidAndRoleUuidNot(roleCode,  applicationUuid, roleUuid);
     }
 
     public Boolean existsByRoleUuid(UUID roleUuid) {

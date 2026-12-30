@@ -11,6 +11,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -27,7 +29,8 @@ public class RoleCreateUseCase extends Command<RoleCreate, Role> {
 
     private void validateCommand(RoleCreate command) {
         String roleCode = command.roleCode();
-        Boolean dup = roles.existsByRoleCode(roleCode);
+        UUID applicationUuid = command.applicationUuid();
+        Boolean dup = roles.existsByRoleCodeAndApplicationUuid(roleCode, applicationUuid);
         if (dup) {
             throw RoleException.exception(RoleException.ExceptionType.DUPLICATED);
         }

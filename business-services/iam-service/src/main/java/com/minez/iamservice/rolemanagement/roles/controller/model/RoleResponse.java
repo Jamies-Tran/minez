@@ -10,6 +10,7 @@ import java.util.UUID;
 public record RoleResponse(
         Long roleId,
         UUID roleUuid,
+        UUID applicationUuid,
         String roleCode,
         String roleName,
         Boolean isEnabled,
@@ -22,6 +23,7 @@ public record RoleResponse(
         return RoleResponse.builder()
                 .roleId(domain.roleId())
                 .roleUuid(domain.roleUuid())
+                .applicationUuid(domain.applicationUuid())
                 .roleCode(domain.roleCode())
                 .roleName(domain.roleName())
                 .isEnabled(domain.isEnabled())

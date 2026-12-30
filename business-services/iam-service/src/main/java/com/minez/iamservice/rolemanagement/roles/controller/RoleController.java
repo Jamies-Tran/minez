@@ -53,6 +53,7 @@ public class RoleController {
     @ResponseStatus(HttpStatus.OK)
     ApiResponse<RoleResponse> findAll(
             @RequestParam(required = false, defaultValue = "") String search,
+            @RequestParam(required = false, defaultValue = "") List<UUID> applicationUuids,
             @RequestParam(required = false, defaultValue = "") List<String> roleCodes,
             @RequestParam(required = false, defaultValue = "") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) List<LocalDateTime> createdAtRange,
             @RequestParam(required = false, defaultValue = "") Boolean isEnabled,
@@ -60,7 +61,7 @@ public class RoleController {
             @RequestParam(required = false, defaultValue = "0") Integer current,
             @RequestParam(required = false, defaultValue = "25") Integer pageSize
     ) {
-        RoleSearch query = new RoleSearch(search, roleCodes, createdAtRange, isEnabled, sorter, current, pageSize);
+        RoleSearch query = new RoleSearch(search, applicationUuids, roleCodes, createdAtRange, isEnabled, sorter, current, pageSize);
         Result<Page<Role>> page =  searchPageUseCase.handle(query);
         Page<Role> roles = page.data();
         Page<RoleResponse> responses = roles.map(RoleResponse::applyDomain);

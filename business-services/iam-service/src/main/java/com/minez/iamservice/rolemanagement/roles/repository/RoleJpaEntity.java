@@ -30,6 +30,10 @@ class RoleJpaEntity extends BaseAuditorEntity {
     @UuidGenerator(style = UuidGenerator.Style.TIME)
     UUID roleUuid;
 
+    @Column(name = "application_uuid", nullable = false)
+    @JdbcTypeCode(Types.CHAR)
+    UUID applicationUuid;
+
     @Column(name = "role_code", unique = true, nullable = false)
     String roleCode;
 
@@ -43,6 +47,7 @@ class RoleJpaEntity extends BaseAuditorEntity {
     String search;
 
     public void applyDomain(Role domain) {
+        this.setApplicationUuid(domain.applicationUuid());
         this.setRoleCode(domain.roleCode());
         this.setRoleName(domain.roleName());
         Boolean isEnabled = domain.isEnabled();
@@ -55,6 +60,7 @@ class RoleJpaEntity extends BaseAuditorEntity {
         return Role.builder()
                 .roleId(this.getRoleId())
                 .roleUuid(this.getRoleUuid())
+                .applicationUuid(this.getApplicationUuid())
                 .roleCode(this.getRoleCode())
                 .roleName(this.getRoleName())
                 .isEnabled(this.getIsEnabled())

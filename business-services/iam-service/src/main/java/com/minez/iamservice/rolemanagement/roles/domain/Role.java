@@ -11,6 +11,7 @@ import java.util.UUID;
 public record Role(
         Long roleId,
         UUID roleUuid,
+        UUID applicationUuid,
         String roleCode,
         String roleName,
         Boolean isEnabled,
@@ -21,6 +22,7 @@ public record Role(
 ) {
     public static Role applyCommand(RoleCreate command) {
         return Role.builder()
+                .applicationUuid(command.applicationUuid())
                 .roleCode(command.roleCode())
                 .roleName(command.roleName())
                 .isEnabled(command.isEnabled())
@@ -29,6 +31,7 @@ public record Role(
 
     public static Role applyCommand(RoleUpdate command) {
         return Role.builder()
+                .applicationUuid(command.applicationUuid())
                 .roleCode(command.roleCode())
                 .roleName(command.roleName())
                 .build();

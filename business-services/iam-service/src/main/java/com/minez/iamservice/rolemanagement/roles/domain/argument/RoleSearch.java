@@ -10,9 +10,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 public record RoleSearch(
         String search,
+        List<UUID> applicationUuids,
         List<String> roleCodes,
         List<LocalDateTime> createdAtRange,
         Boolean isEnabled,
@@ -23,11 +25,16 @@ public record RoleSearch(
     public RoleSearch {
         search = StringConvertUtils.normalizeWhiteSpace(search);
         roleCodes = Objects.isNull(roleCodes) ? List.of() : roleCodes;
+        applicationUuids = Objects.isNull(applicationUuids) ? List.of() : applicationUuids;
         createdAtRange = Objects.isNull(createdAtRange) ? List.of() : createdAtRange;
     }
 
     public Boolean searchEmpty() {
         return !StringUtils.hasText(search);
+    }
+
+    public Boolean applicationUuidsEmpty() {
+        return CollectionUtils.isEmpty(applicationUuids);
     }
 
     public Boolean roleCodesEmpty() {
